@@ -16,10 +16,16 @@ LINE = (
 
 
 def main() -> None:
-    assert 90 <= len(LINE.encode("utf-8")) <= 160
+    encoded = LINE.encode("utf-8")
+    assert 90 <= len(encoded) <= 160
     assert "\n" not in LINE
     assert LINE.endswith(".")
     assert len(LINE.split()) == 21
+    # The digit anchor and the quoted dismissal carry the joke;
+    # guard both against a careless future edit.
+    assert "9,000 hits" in LINE
+    assert "'only drizzle'" in LINE
+    assert LINE.count(".") == 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE)
